@@ -1,0 +1,54 @@
+import pandas as pd
+from glob import glob
+from os.path import join, isfile
+
+configfile: 'config/config.yml'
+
+## Define list of subjects based on all (MP2RAGE + sodium + rs-fMRI) modalities
+# Mirror subject list (patients + controls) based on thalamic volume results
+participants = pd.read_csv(join(config['input']['thalamus_graphs'], 'volume/subject_info_filtered_ami_volume.csv'))
+subjects = participants['Subject'].to_list()
+
+# Check if subjects have 23Na and rs-fMRI data processed
+subjects_filtered = []
+
+for s in subjects:
+    group   = 'CONTROLS_7T' if s[4] == 'C' else '7T'
+    tsc_map = join(config['input']['sodium'], f'sodium/{s}/TSC.nii.gz')
+    xfm     = join(config['input']['sodium'], f'sodium/{s}/NAtoT1den0GenericAffine.mat')
+
+    if isfile(tsc_map) and isfile(xfm):
+        bold = join(config['input']['deriv'].format(group=group), f'fmriprep/{s}.html')
+
+        if isfile(bold):
+            subjects_filtered.append(s)
+
+# Wildcards
+wildcard_constraints:
+    subject="sub-.[0-9]+",
+    denoise_strategy="simple_gsr",
+    parameter="f|TSC|ReHo|ALFF|FALFF|NAsf|NAlf",
+    parameter_set="sodium-f|sodium-TSC|rsfmri-ReHo|rsfmri-ALFF|rsfmri-FALFF|sodium-NAsf|sodium-NAlf"
+
+# Desired output
+rule all:
+    input:
+        expand(
+            'results/summary/{denoise_strategy}/{subject}/{subject}_atlas-ami-malf_rsfmri-{parameter}.csv',
+            denoise_strategy=['simple_gsr'], subject=subjects_filtered, parameter=['ReHo','ALFF', 'FALFF']
+        ),
+        expand(
+            'results/summary/sodium/sub-all/visualize/processing_{parameter_set}_{patient_group}.done',
+            parameter_set=['sodium-TSC','sodium-f', 'sodium-NAsf','sodium-NAlf'],
+            patient_group=['TLE+NTLE', 'TLE']
+        ),
+        expand(
+            'results/multiparameter/{denoise_strategy}/{segment}-thalamus/processing_multiparameter_{patient_group}.done',
+            denoise_strategy=['simple_gsr'],
+            segment=['whole', 'anterior', 'medial', 'lateral', 'posterior'],
+            patient_group=['TLE+NTLE', 'TLE']
+        )
+
+include: 'rules/common.smk'
+include: 'rules/sodium.smk'
+include: 'rules/static_rsfmri_v2.smk'

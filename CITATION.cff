@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying article."
+title: "Thalamic sodium and resting-state fMRI at 7T in epilepsy: analysis code"
+type: software
+license: CC-BY-4.0
+authors:
+  - family-names: Haast
+    given-names: Roy A.M.
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Integrating multiparametric imaging and electrophysiology reveals thalamic pathology"
+  journal: medRxiv
+  year: 2026
+  doi: 10.64898/2026.07.28.26359146
+  url: "https://doi.org/10.64898/2026.07.28.26359146"
+  authors:
+    - family-names: Haast
+      given-names: Roy A.M.
+    - family-names: Makhalova
+      given-names: Julia
+    - family-names: Gauer
+      given-names: Lucas
+    - family-names: Knight
+      given-names: Jacob
+    - family-names: El-Mendili
+      given-names: Mohamed Mounir
+    - family-names: Dary
+      given-names: Hugo
+    - family-names: Medina Villalon
+      given-names: Samuel
+    - family-names: Ranjeva
+      given-names: Jean-Philippe
+    - family-names: Zaaraoui
+      given-names: Wafaa
+    - family-names: Bartolomei
+      given-names: Fabrice
+    - family-names: Guye
+      given-names: Maxime

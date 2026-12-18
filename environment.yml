@@ -1,0 +1,33 @@
+name: sodium_7T
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.9
+  - snakemake-minimal=7.32.4
+  - pulp<2.8
+  - setuptools<81          # pyls needs pkg_resources
+  - git
+  - pip
+  - pip:
+      - numpy==1.23.5
+      - scipy==1.9.3
+      - pandas==1.5.3
+      - scikit-learn==1.1.3
+      - scikit-image==0.24.0
+      - imbalanced-learn==0.11.0
+      - statsmodels==0.14.6
+      - pingouin==0.5.4
+      - statannotations==0.7.2
+      - seaborn==0.13.2
+      - matplotlib==3.9.4
+      - nibabel==5.3.3
+      - nilearn==0.10.4
+      - confounds==0.1.3
+      - cliffs-delta==1.0.0
+      - MLstatkit==0.1.91
+      - h5py==3.14.0
+      - joblib==1.5.3
+      - notebook==7.5.8
+      - ipykernel==6.31.0
+      - git+https://github.com/rmarkello/pyls

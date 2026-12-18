@@ -1,0 +1,39 @@
+# Allow-list for data-like files: participant data must never be committed
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.pkl
+*.npz
+*.mat
+*.h5
+*.nii
+*.nii.gz
+*.gii
+*.scene
+/notebooks/*.txt
+!/resources/amilut.csv
+!/resources/templates/*.csv
+
+# Local configuration with private paths and subject IDs
+/config/config.yml
+
+# Generated output
+/results/
+/logs/
+/visualization/
+*.png
+*.svg
+*.pdf
+!/docs/workflow_dag.*
+nohup.out
+*.log
+.snakemake/
+Thumbs.db
+.DS_Store
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/

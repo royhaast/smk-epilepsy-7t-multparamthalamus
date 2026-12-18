@@ -1,0 +1,51 @@
+# Copy this file to config/config.yml and adapt it. config.yml is ignored by git.
+# {group} is filled in by the workflow: '7T' for patients and 'CONTROLS_7T' for controls.
+
+input:
+  # fMRIPrep, FreeSurfer, presurfer and atlas segmentation derivatives
+  deriv: '/path/to/{group}/deriv'
+  # Quantitative sodium maps and their transformations to T1w space
+  sodium: '/path/to/sodium_processing'
+  # Thalamic volume and T1 tables
+  thalamus_graphs: '/path/to/thalamus-graphs_7T/results/ami'
+  moving:
+    brain: '{deriv}/presurfer/{subject}/presurf_INV2/{subject}_inv-2_part-mag_MP2RAGE_stripmask.nii.gz'
+    ami-malf: '{deriv}/tmp/ami_malf/{subject}/{subject}_7TAMI60*qfullJF_Labels.nii.gz'
+    T1map: '{deriv}/presurfer/{subject}/T1map_B1corrected.nii'
+
+# Subjects excluded as outliers from the group analyses, e.g. ['sub-XXX', 'sub-CXXX']
+subjects_exclude: []
+
+# Subjects whose SEEG data are excluded, e.g. ['sub-XXX']
+seeg_exclude: []
+
+# Options passed to nilearn's load_confounds
+denoise_strategy:
+  simple_gsr:
+    strategy: ['motion', 'wm_csf']
+    motion: 'full'
+    wm_csf: 'basic'
+    global_signal: 'basic'
+    demean: None
+
+# Frequency band in Hz (lower bound, upper bound) and number of initial volumes to drop
+clean_params:
+    lp: 0.008
+    hp: 0.09
+    steady_state_volumes: 5
+
+# Interpolation used when resampling to sodium or MNI space
+interp:
+  brain: 'Linear'
+  ami-malf: 'NearestNeighbor'
+  T1map: 'Linear'
+  TSC: 'Linear'
+  f: 'Linear'
+  NAlf: 'Linear'
+  NAsf: 'Linear'
+
+# Containers
+# fmriprep 20.2.3 provides ANTs, FSL and FreeSurfer; afni is version 22.2.12.
+# See the README for the build commands
+fmriprep: /path/to/containers/fmriprep_20.2.3.sif
+afni: /path/to/containers/afni_22.2.12.sif
